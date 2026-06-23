@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title> Boka Learning — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-year="7">
+<div class="login-stage">
+  <form class="login-card" id="login-form" autocomplete="off">
+    <div class="brand">
+      <div class="brand-mark">B</div>
+      <div>
+        <div class="brand-name">Boka Learning</div>
+        <div class="brand-sub">Design & Technology</div>
+      </div>
+    </div>
+    <h1 class="login-title">A quiet <em class="italic">place</em> to learn.</h1>
+    <p class="login-sub">Sign in with the class credentials.</p>
+
+    <div class="field">
+      <label for="u">Username</label>
+      <input id="u" name="username" placeholder="e.g. Brettell" />
+    </div>
+    <div class="field">
+      <label for="p">Password</label>
+      <input id="p" name="password" type="password" placeholder="••••" />
+    </div>
+
+    <button class="submit" type="submit">Enter Hub →</button>
+    <div class="login-error" id="err"></div>
+
+    <div class="hint">
+      <b>Class login</b><br/>
+      Username <code>Brettell</code> · Password <code>brettell</code>
+    </div>
+  </form>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/icons.js"></script>
+<script>
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const u = document.getElementById('u').value;
+    const p = document.getElementById('p').value;
+    const path = window.LearningHubAuth.login(u, p);
+    const err = document.getElementById('err');
+    if (path) { err.textContent = ''; window.location.href = path; }
+    else { err.textContent = 'Username or password is incorrect.'; }
+  });
+  // if already signed in, jump to the landing page
+  if (window.LearningHubAuth.isAuthed()) {
+    // window.location.href = 'landing.html'; // uncomment to auto-skip login
+  }
+</script>
+</body>
+</html>

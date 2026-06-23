@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Boka Learning — Choose your year</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+  /* per-card accent so each year card matches its hub */
+  .year-card[data-year="7"]  .ico { background:#eaf0ff; color:#481a07; }
+  .year-card[data-year="8"]  .ico { background:#e3f1fa; color:#6b7d6f; }
+  .year-card[data-year="9"]  .ico { background:#e7faf0; color:#1f8a5b; }
+  .year-card[data-year="10"] .ico { background:#fff0e7; color:#e0612a; }
+  .year-card[data-year="11"] .ico { background:#f3e8ff; color:#6b21a8; }
+  .year-card[data-year="12"] .ico { background:#757575; color:#ffffff; }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">B</div>
+      <div>
+        <div class="brand-name">Boka Learning</div>
+        <div class="brand-sub">Design &amp; Technology</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a class="logout" href="#" id="logout"><svg data-icon="logout"></svg> Sign out</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+  <section class="hero">
+      <div>
+        <h1>Choose your <em class="italic">year group</em>.</h1>
+        <p>Select the class you're in to access lesson notes, presentations and resources for the term.</p>
+      </div>
+  </section>
+
+  <section class="grid" aria-label="Year groups">
+    <a class="card year-card" data-year="7" href="year-7/index.html">
+      <div class="ico"><svg data-icon="book"></svg></div>
+      <div>
+        <div class="num">Design &amp; Technology</div>
+        <h3>Year 7</h3>
+      </div>
+      <p>Workshop safety, sketching, materials and your first hands-on project.</p>
+      <div class="meta"><span>6 modules</span><span class="arrow">Open <svg data-icon="arrow"></svg></span></div>
+    </a>
+
+    <a class="card year-card" data-year="8" href="year-8/index.html">
+      <div class="ico"><svg data-icon="book"></svg></div>
+      <div>
+        <div class="num">Design &amp; Technology</div>
+        <h3>Year 8</h3>
+      </div>
+      <p>Building on Year 7 — deeper material study and more complex projects.</p>
+      <div class="meta"><span>6 modules</span><span class="arrow">Open <svg data-icon="arrow"></svg></span></div>
+    </a>
+
+    <a class="card year-card" data-year="9" href="year-9/index.html">
+      <div class="ico"><svg data-icon="book"></svg></div>
+      <div>
+        <div class="num">Design &amp; Technology</div>
+        <h3>Year 9</h3>
+      </div>
+      <p>Design thinking, CAD foundations and applied workshop techniques.</p>
+      <div class="meta"><span>6 modules</span><span class="arrow">Open <svg data-icon="arrow"></svg></span></div>
+    </a>
+
+    <a class="card year-card" data-year="10" href="year-10/index.html">
+      <div class="ico"><svg data-icon="book"></svg></div>
+      <div>
+        <div class="num">Resistant Materials </div>
+        <h3>GCSE</h3>
+      </div>
+      <p>Independent design briefs, portfolio work and advanced fabrication.</p>
+      <div class="meta"><span>6 modules</span><span class="arrow">Open <svg data-icon="arrow"></svg></span></div>
+    </a>
+
+    <a class="card year-card" data-year="11" href="year-11/index.html">
+      <div class="ico"><svg data-icon="book"></svg></div>
+      <div>
+        <div class="num">Graphics Media</div>
+        <h3>GCSE</h3>
+      </div>
+      <p>Senior coursework, major project planning and exam preparation.</p>
+      <div class="meta"><span>6 modules</span><span class="arrow">Open <svg data-icon="arrow"></svg></span></div>
+    </a>
+
+      <a class="card year-card" data-year="12" href="A-level/index.html">
+      <div class="ico"><svg data-icon="book"></svg></div>
+      <div>
+        <div class="num">OCR Product Design </div>
+        <h3>A Levels</h3>
+      </div>
+      <p>Independent design briefs, portfolio work and advanced fabrication.</p>
+      <div class="meta"><span>6 modules</span><span class="arrow">Open <svg data-icon="arrow"></svg></span></div>
+    </a>
+  </section>
+</main>
+
+<script src="assets/auth.js"></script>
+<script src="assets/icons.js"></script>
+<script>
+  window.LearningHubAuth.require('index.html');
+  document.getElementById('logout').addEventListener('click', function (e) {
+    e.preventDefault();
+    window.LearningHubAuth.logout();
+    window.location.href = 'index.html';
+  });
+</script>
+</body>
+</html>
